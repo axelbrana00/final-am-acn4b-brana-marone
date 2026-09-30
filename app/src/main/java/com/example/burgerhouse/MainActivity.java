@@ -15,6 +15,8 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout llCarritoItems;
     TextView tvTotal;
 
+    double totalPedido = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,5 +39,30 @@ public class MainActivity extends AppCompatActivity {
 
         llCarritoItems = findViewById(R.id.llCarritoItems);
         tvTotal = findViewById(R.id.tvTotal);
+
+        btnAgregar1.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                agregarProducto(tvNombre1.getText().toString(), 15000);
+            }
+        });
+
+        btnAgregar2.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                agregarProducto(tvNombre2.getText().toString(), 19999);
+            }
+        });
     }
-}
+
+    private void agregarProducto(String nombre, double precio) {
+        TextView item = new TextView(this);
+        item.setText(nombre + " - $" + precio);
+        item.setPadding(0, 8, 0, 8);
+        item.setTextColor(0xFFFFFFFF);
+        llCarritoItems.addView(item);
+
+        totalPedido = totalPedido + precio;
+        tvTotal.setText("Total: $" + totalPedido);
+    }
+    }
