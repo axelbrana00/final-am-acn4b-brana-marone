@@ -53,6 +53,20 @@ public class MainActivity extends AppCompatActivity {
                 agregarProducto(tvNombre2.getText().toString(), 19999);
             }
         });
+
+        btnAgregar3.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                agregarProducto(tvNombre3.getText().toString(), 12000);
+            }
+        });
+
+        btnAgregar4.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                agregarProducto(tvNombre4.getText().toString(), 14500);
+            }
+        });
     }
 
     private void agregarProducto(String nombre, double precio) {
