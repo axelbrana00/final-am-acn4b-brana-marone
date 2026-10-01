@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">BurgerHouse</string>
+    <string name="app_name_header">BurgerHouse</string>
+    <string name="producto1_nombre">Pampa Burga</string>
+    <string name="producto1_precio">$15.000</string>
+    <string name="producto2_nombre">Chompeta</string>
+    <string name="producto2_precio">$19.999</string>
+    <string name="producto3_nombre">Chori310</string>
+    <string name="producto3_precio">$12.000</string>
+    <string name="producto4_nombre">Big Burgo</string>
+    <string name="producto4_precio">$14.500</string>
+    <string name="btn_agregar">+</string>
+    <string name="tu_pedido">Tu Pedido</string>
+    <string name="total_inicial">Total: $0</string>
 </resources>
