@@ -1,11 +1,15 @@
 package com.example.burgerhouse;
 
+import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 
@@ -14,6 +18,9 @@ public class CarritoActivity extends AppCompatActivity {
     LinearLayout llCarritoLista;
     TextView tvCarritoTotal;
     Button btnSeguirComprando, btnFinalizarCompra;
+
+    ArrayList<String> nombres = new ArrayList<>();
+    ArrayList<Double> precios = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,20 +32,17 @@ public class CarritoActivity extends AppCompatActivity {
         btnSeguirComprando = findViewById(R.id.btnSeguirComprando);
         btnFinalizarCompra = findViewById(R.id.btnFinalizarCompra);
 
-        ArrayList<String> items = getIntent().getStringArrayListExtra("items");
-        double total = getIntent().getDoubleExtra("total", 0);
+        ArrayList<String> nombresRecibidos = getIntent().getStringArrayListExtra("nombres");
+        double[] preciosRecibidos = getIntent().getDoubleArrayExtra("precios");
 
-        if (items != null) {
-            for (String linea : items) {
-                TextView item = new TextView(this);
-                item.setText(linea);
-                item.setTextSize(18);
-                item.setPadding(0, 8, 0, 8);
-                llCarritoLista.addView(item);
+        if (nombresRecibidos != null && preciosRecibidos != null) {
+            for (int i = 0; i < nombresRecibidos.size(); i++) {
+                nombres.add(nombresRecibidos.get(i));
+                precios.add(preciosRecibidos[i]);
             }
         }
 
-        tvCarritoTotal.setText("Total: $" + total);
+        mostrarLista();
 
         btnSeguirComprando.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
@@ -46,5 +50,60 @@ public class CarritoActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    private void mostrarLista() {
+        llCarritoLista.removeAllViews();
+        double total = 0;
+
+        for (int i = 0; i < nombres.size(); i++) {
+            final int posicion = i;
+
+            LinearLayout fila = new LinearLayout(this);
+            fila.setOrientation(LinearLayout.HORIZONTAL);
+            fila.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            fila.setPadding(0, 8, 0, 8);
+
+            TextView item = new TextView(this);
+            item.setText(nombres.get(i) + " - $" + precios.get(i));
+            item.setTextSize(18);
+            item.setLayoutParams(new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            Button btnQuitar = new Button(this);
+            btnQuitar.setText("Quitar");
+            btnQuitar.setTextColor(0xFFFFFFFF);
+            btnQuitar.setBackgroundTintList(ColorStateList.valueOf(
+                    ContextCompat.getColor(this, R.color.rojo_burger)));
+            btnQuitar.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override
+                public void onClick(android.view.View v) {
+                    nombres.remove(posicion);
+                    precios.remove(posicion);
+                    devolverResultado();
+                    mostrarLista();
+                }
+            });
+
+            fila.addView(item);
+            fila.addView(btnQuitar);
+            llCarritoLista.addView(fila);
+
+            total = total + precios.get(i);
+        }
+
+        tvCarritoTotal.setText("Total: $" + total);
+    }
+
+    private void devolverResultado() {
+        double[] preciosArray = new double[precios.size()];
+        for (int i = 0; i < precios.size(); i++) {
+            preciosArray[i] = precios.get(i);
+        }
+
+        Intent resultIntent = new Intent();
+        resultIntent.putStringArrayListExtra("nombres", nombres);
+        resultIntent.putExtra("precios", preciosArray);
+        setResult(RESULT_OK, resultIntent);
     }
 }

@@ -14,6 +14,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     private static final int REQUEST_DETALLE = 1;
+    private static final int REQUEST_CARRITO = 2;
 
     Button btnAgregar1, btnAgregar2, btnAgregar3, btnAgregar4;
     TextView tvPrecio1, tvPrecio2, tvPrecio3, tvPrecio4;
@@ -24,7 +25,8 @@ public class MainActivity extends AppCompatActivity {
     TextView tvTotal;
 
     double totalPedido = 0;
-    ArrayList<String> listaItems = new ArrayList<>();
+    ArrayList<String> listaNombres = new ArrayList<>();
+    ArrayList<Double> listaPrecios = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -135,10 +137,15 @@ public class MainActivity extends AppCompatActivity {
         ivCarrito.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
+                double[] preciosArray = new double[listaPrecios.size()];
+                for (int i = 0; i < listaPrecios.size(); i++) {
+                    preciosArray[i] = listaPrecios.get(i);
+                }
+
                 Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
-                intent.putStringArrayListExtra("items", listaItems);
-                intent.putExtra("total", totalPedido);
-                startActivity(intent);
+                intent.putStringArrayListExtra("nombres", listaNombres);
+                intent.putExtra("precios", preciosArray);
+                startActivityForResult(intent, REQUEST_CARRITO);
             }
         });
     }
@@ -146,23 +153,40 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+
         if (requestCode == REQUEST_DETALLE && resultCode == RESULT_OK && data != null) {
             String nombre = data.getStringExtra("nombre");
             double precio = data.getDoubleExtra("precio", 0);
             agregarProducto(nombre, precio);
         }
+
+        if (requestCode == REQUEST_CARRITO && resultCode == RESULT_OK && data != null) {
+            ArrayList<String> nombres = data.getStringArrayListExtra("nombres");
+            double[] precios = data.getDoubleArrayExtra("precios");
+
+            llCarritoItems.removeAllViews();
+            listaNombres.clear();
+            listaPrecios.clear();
+            totalPedido = 0;
+            tvTotal.setText("Total: $" + totalPedido);
+
+            if (nombres != null && precios != null) {
+                for (int i = 0; i < nombres.size(); i++) {
+                    agregarProducto(nombres.get(i), precios[i]);
+                }
+            }
+        }
     }
 
     private void agregarProducto(String nombre, double precio) {
-        String linea = nombre + " - $" + precio;
-
         TextView item = new TextView(this);
-        item.setText(linea);
+        item.setText(nombre + " - $" + precio);
         item.setPadding(0, 8, 0, 8);
         item.setTextColor(0xFFFFFFFF);
         llCarritoItems.addView(item);
 
-        listaItems.add(linea);
+        listaNombres.add(nombre);
+        listaPrecios.add(precio);
 
         totalPedido = totalPedido + precio;
         tvTotal.setText("Total: $" + totalPedido);

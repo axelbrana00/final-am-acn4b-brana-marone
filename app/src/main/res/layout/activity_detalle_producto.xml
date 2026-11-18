@@ -18,53 +18,344 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <LinearLayout
-        android:id="@+id/llDetalleInfo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/padding_grande"
+    <ScrollView
+        android:id="@+id/svDetalle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         app:layout_constraintTop_toBottomOf="@id/ivDetalleProducto"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/tvDetalleNombre"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="@dimen/texto_nombre_detalle"
-            android:textStyle="bold"
-            android:text="@string/detalle_nombre_default" />
-
-        <TextView
-            android:id="@+id/tvDetallePrecio"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margen_mediano"
-            android:textSize="@dimen/texto_precio_detalle"
-            android:text="@string/detalle_precio_default" />
-
-        <TextView
-            android:id="@+id/tvDetalleDescripcion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margen_mediano"
-            android:textSize="@dimen/texto_descripcion" />
-
         <LinearLayout
+            android:id="@+id/llDetalleInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="@dimen/margen_grande">
+            android:orientation="vertical"
+            android:padding="@dimen/padding_grande">
 
-            <Button
-                android:id="@+id/btnAgregarDetalle"
+            <TextView
+                android:id="@+id/tvDetalleNombre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/btn_agregar_pedido"
-                android:backgroundTint="@color/rojo_burger" />
+                android:textSize="@dimen/texto_nombre_detalle"
+                android:textStyle="bold"
+                android:text="@string/detalle_nombre_default" />
 
+            <TextView
+                android:id="@+id/tvDetallePrecio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margen_mediano"
+                android:textSize="@dimen/texto_precio_detalle"
+                android:text="@string/detalle_precio_default" />
+
+            <TextView
+                android:id="@+id/tvDetalleDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margen_mediano"
+                android:textSize="@dimen/texto_descripcion" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margen_grande"
+                android:text="Personalizá tu pedido"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Extra carne (+$3000)"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMenosExtraCarne"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="-"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/tvCantExtraCarne"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMasExtraCarne"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="+"
+                    android:textColor="@color/blanco" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Extra cheddar (+$1000)"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMenosExtraCheddar"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="-"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/tvCantExtraCheddar"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMasExtraCheddar"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="+"
+                    android:textColor="@color/blanco" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Papas grandes (+$1500)"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMenosPapasGrandes"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="-"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/tvCantPapasGrandes"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMasPapasGrandes"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="+"
+                    android:textColor="@color/blanco" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sin salsas"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMenosSinSalsas"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="-"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/tvCantSinSalsas"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMasSinSalsas"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="+"
+                    android:textColor="@color/blanco" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sin tomate"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMenosSinTomate"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="-"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/tvCantSinTomate"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMasSinTomate"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="+"
+                    android:textColor="@color/blanco" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sin lechuga"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMenosSinLechuga"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="-"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/tvCantSinLechuga"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMasSinLechuga"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="+"
+                    android:textColor="@color/blanco" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/margen_grande">
+
+                <Button
+                    android:id="@+id/btnAgregarDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_agregar_pedido"
+                    android:backgroundTint="@color/rojo_burger" />
+
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
