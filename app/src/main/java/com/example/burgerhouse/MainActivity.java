@@ -1,7 +1,9 @@
 package com.example.burgerhouse;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -9,9 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final int REQUEST_DETALLE = 1;
+
     Button btnAgregar1, btnAgregar2, btnAgregar3, btnAgregar4;
     TextView tvPrecio1, tvPrecio2, tvPrecio3, tvPrecio4;
     TextView tvNombre1, tvNombre2, tvNombre3, tvNombre4;
+    ImageView ivProducto1, ivProducto2, ivProducto3, ivProducto4;
     LinearLayout llCarritoItems;
     TextView tvTotal;
 
@@ -36,6 +41,11 @@ public class MainActivity extends AppCompatActivity {
         tvNombre2 = findViewById(R.id.tvNombre2);
         tvNombre3 = findViewById(R.id.tvNombre3);
         tvNombre4 = findViewById(R.id.tvNombre4);
+
+        ivProducto1 = findViewById(R.id.ivProducto1);
+        ivProducto2 = findViewById(R.id.ivProducto2);
+        ivProducto3 = findViewById(R.id.ivProducto3);
+        ivProducto4 = findViewById(R.id.ivProducto4);
 
         llCarritoItems = findViewById(R.id.llCarritoItems);
         tvTotal = findViewById(R.id.tvTotal);
@@ -67,6 +77,60 @@ public class MainActivity extends AppCompatActivity {
                 agregarProducto(tvNombre4.getText().toString(), 14500);
             }
         });
+
+        ivProducto1.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
+                intent.putExtra("nombre", tvNombre1.getText().toString());
+                intent.putExtra("precio", 15000.0);
+                intent.putExtra("imagenResId", R.drawable.producto1);
+                startActivityForResult(intent, REQUEST_DETALLE);
+            }
+        });
+
+        ivProducto2.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
+                intent.putExtra("nombre", tvNombre2.getText().toString());
+                intent.putExtra("precio", 19999.0);
+                intent.putExtra("imagenResId", R.drawable.producto2);
+                startActivityForResult(intent, REQUEST_DETALLE);
+            }
+        });
+
+        ivProducto3.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
+                intent.putExtra("nombre", tvNombre3.getText().toString());
+                intent.putExtra("precio", 12000.0);
+                intent.putExtra("imagenResId", R.drawable.producto3);
+                startActivityForResult(intent, REQUEST_DETALLE);
+            }
+        });
+
+        ivProducto4.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
+                intent.putExtra("nombre", tvNombre4.getText().toString());
+                intent.putExtra("precio", 14500.0);
+                intent.putExtra("imagenResId", R.drawable.producto4);
+                startActivityForResult(intent, REQUEST_DETALLE);
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_DETALLE && resultCode == RESULT_OK && data != null) {
+            String nombre = data.getStringExtra("nombre");
+            double precio = data.getDoubleExtra("precio", 0);
+            agregarProducto(nombre, precio);
+        }
     }
 
     private void agregarProducto(String nombre, double precio) {
@@ -79,4 +143,4 @@ public class MainActivity extends AppCompatActivity {
         totalPedido = totalPedido + precio;
         tvTotal.setText("Total: $" + totalPedido);
     }
-    }
+}
