@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre1.getText().toString());
                 intent.putExtra("precio", 15000.0);
                 intent.putExtra("imagenResId", R.drawable.producto1);
+                intent.putExtra("descripcion", getString(R.string.producto1_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
         });
@@ -96,6 +97,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre2.getText().toString());
                 intent.putExtra("precio", 19999.0);
                 intent.putExtra("imagenResId", R.drawable.producto2);
+                intent.putExtra("descripcion", getString(R.string.producto2_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
         });
@@ -107,6 +109,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre3.getText().toString());
                 intent.putExtra("precio", 12000.0);
                 intent.putExtra("imagenResId", R.drawable.producto3);
+                intent.putExtra("descripcion", getString(R.string.producto3_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
         });
@@ -118,6 +121,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre4.getText().toString());
                 intent.putExtra("precio", 14500.0);
                 intent.putExtra("imagenResId", R.drawable.producto4);
+                intent.putExtra("descripcion", getString(R.string.producto4_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
         });

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_chico">8dp</dimen>
+    <dimen name="padding_mediano">12dp</dimen>
+    <dimen name="padding_grande">16dp</dimen>
+    <dimen name="margen_chico">4dp</dimen>
+    <dimen name="margen_mediano">8dp</dimen>
+    <dimen name="margen_grande">16dp</dimen>
+    <dimen name="imagen_producto_altura">140dp</dimen>
+    <dimen name="imagen_detalle_altura">250dp</dimen>
+    <dimen name="icono_carrito_size">28dp</dimen>
+    <dimen name="texto_titulo">22sp</dimen>
+    <dimen name="texto_nombre_detalle">24sp</dimen>
+    <dimen name="texto_precio_detalle">18sp</dimen>
+    <dimen name="texto_pedido_titulo">18sp</dimen>
+    <dimen name="texto_total">16sp</dimen>
+    <dimen name="texto_descripcion">14sp</dimen>
+</resources>

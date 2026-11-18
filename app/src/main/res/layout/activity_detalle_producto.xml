@@ -5,12 +5,13 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context=".DetalleProductoActivity">
 
     <ImageView
         android:id="@+id/ivDetalleProducto"
         android:layout_width="0dp"
-        android:layout_height="250dp"
+        android:layout_height="@dimen/imagen_detalle_altura"
         android:scaleType="centerCrop"
         android:src="@drawable/producto1"
         app:layout_constraintTop_toTopOf="parent"
@@ -22,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:padding="@dimen/padding_grande"
         app:layout_constraintTop_toBottomOf="@id/ivDetalleProducto"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -31,35 +32,39 @@
             android:id="@+id/tvDetalleNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="24sp"
+            android:textSize="@dimen/texto_nombre_detalle"
             android:textStyle="bold"
-            android:text="Nombre del producto" />
+            android:text="@string/detalle_nombre_default" />
 
         <TextView
             android:id="@+id/tvDetallePrecio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="18sp"
-            android:text="$0" />
+            android:layout_marginTop="@dimen/margen_mediano"
+            android:textSize="@dimen/texto_precio_detalle"
+            android:text="@string/detalle_precio_default" />
+
+        <TextView
+            android:id="@+id/tvDetalleDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_mediano"
+            android:textSize="@dimen/texto_descripcion" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="@dimen/margen_grande">
 
             <Button
                 android:id="@+id/btnAgregarDetalle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Agregar al pedido"
-                android:backgroundTint="@color/rojo_burger"
-                android:textColor="@color/blanco" />
+                android:text="@string/btn_agregar_pedido"
+                android:backgroundTint="@color/rojo_burger" />
 
         </LinearLayout>
-
     </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
