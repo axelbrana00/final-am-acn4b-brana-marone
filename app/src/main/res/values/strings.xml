@@ -19,4 +19,7 @@
     <string name="producto2_descripcion">Doble carne, doble cheddar, panceta crocante y vegetales frescos.</string>
     <string name="producto3_descripcion">Chorizo a la parrilla con chimichurri casero y cebolla grillada.</string>
     <string name="producto4_descripcion">Pan negro, doble carne, cheddar derretido y mix de vegetales.</string>
+    <string name="confirmacion_titulo">¡Pedido confirmado!</string>
+    <string name="confirmacion_seguimiento">Tu pedido está en preparación. Te avisamos cuando salga.</string>
+    <string name="btn_volver_inicio">Volver al inicio</string>
 </resources>
