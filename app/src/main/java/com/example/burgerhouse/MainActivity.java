@@ -9,6 +9,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
 
     private static final int REQUEST_DETALLE = 1;
@@ -17,10 +19,12 @@ public class MainActivity extends AppCompatActivity {
     TextView tvPrecio1, tvPrecio2, tvPrecio3, tvPrecio4;
     TextView tvNombre1, tvNombre2, tvNombre3, tvNombre4;
     ImageView ivProducto1, ivProducto2, ivProducto3, ivProducto4;
+    ImageView ivCarrito;
     LinearLayout llCarritoItems;
     TextView tvTotal;
 
     double totalPedido = 0;
+    ArrayList<String> listaItems = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +50,8 @@ public class MainActivity extends AppCompatActivity {
         ivProducto2 = findViewById(R.id.ivProducto2);
         ivProducto3 = findViewById(R.id.ivProducto3);
         ivProducto4 = findViewById(R.id.ivProducto4);
+
+        ivCarrito = findViewById(R.id.ivCarrito);
 
         llCarritoItems = findViewById(R.id.llCarritoItems);
         tvTotal = findViewById(R.id.tvTotal);
@@ -125,6 +131,16 @@ public class MainActivity extends AppCompatActivity {
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
         });
+
+        ivCarrito.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
+                intent.putStringArrayListExtra("items", listaItems);
+                intent.putExtra("total", totalPedido);
+                startActivity(intent);
+            }
+        });
     }
 
     @Override
@@ -138,11 +154,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void agregarProducto(String nombre, double precio) {
+        String linea = nombre + " - $" + precio;
+
         TextView item = new TextView(this);
-        item.setText(nombre + " - $" + precio);
+        item.setText(linea);
         item.setPadding(0, 8, 0, 8);
         item.setTextColor(0xFFFFFFFF);
         llCarritoItems.addView(item);
+
+        listaItems.add(linea);
 
         totalPedido = totalPedido + precio;
         tvTotal.setText("Total: $" + totalPedido);
