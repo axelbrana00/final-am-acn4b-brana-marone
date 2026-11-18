@@ -22,4 +22,14 @@
     <string name="confirmacion_titulo">¡Pedido confirmado!</string>
     <string name="confirmacion_seguimiento">Tu pedido está en preparación. Te avisamos cuando salga.</string>
     <string name="btn_volver_inicio">Volver al inicio</string>
+    <string name="checkout_titulo">Pago y envío</string>
+    <string name="checkout_nombre_hint">Tu nombre</string>
+    <string name="checkout_envio_titulo">Tipo de envío</string>
+    <string name="envio_estandar">Estándar (+$1000)</string>
+    <string name="envio_prioritario">Prioritario (+$2500)</string>
+    <string name="envio_retiro">Retiro en el local - Av. Corrientes 1234 (sin costo)</string>
+    <string name="checkout_tarjeta_titulo">Tarjeta de pago</string>
+    <string name="tarjeta_visa">Visa</string>
+    <string name="tarjeta_mastercard">Mastercard</string>
+    <string name="btn_confirmar_pedido">Confirmar pedido</string>
 </resources>

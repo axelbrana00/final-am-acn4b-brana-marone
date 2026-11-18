@@ -1,0 +1,86 @@
+package com.example.burgerhouse;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class CheckoutActivity extends AppCompatActivity {
+
+    private static final double ENVIO_ESTANDAR = 1000;
+    private static final double ENVIO_PRIORITARIO = 2500;
+    private static final double ENVIO_RETIRO = 0;
+
+    EditText etNombre;
+    RadioGroup rgEnvio, rgTarjeta;
+    TextView tvCheckoutSubtotal, tvCheckoutEnvio, tvCheckoutTotal;
+    Button btnConfirmarPedido;
+
+    double subtotal;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_checkout);
+
+        etNombre = findViewById(R.id.etNombre);
+        rgEnvio = findViewById(R.id.rgEnvio);
+        rgTarjeta = findViewById(R.id.rgTarjeta);
+        tvCheckoutSubtotal = findViewById(R.id.tvCheckoutSubtotal);
+        tvCheckoutEnvio = findViewById(R.id.tvCheckoutEnvio);
+        tvCheckoutTotal = findViewById(R.id.tvCheckoutTotal);
+        btnConfirmarPedido = findViewById(R.id.btnConfirmarPedido);
+
+        subtotal = getIntent().getDoubleExtra("total", 0);
+
+        actualizarTotales();
+
+        rgEnvio.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                actualizarTotales();
+            }
+        });
+
+        btnConfirmarPedido.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                String nombre = etNombre.getText().toString().trim();
+
+                if (nombre.isEmpty()) {
+                    Toast.makeText(CheckoutActivity.this, "Ingresá tu nombre", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                Intent intent = new Intent(CheckoutActivity.this, ConfirmacionActivity.class);
+                intent.putExtra("nombre", nombre);
+                intent.putExtra("total", subtotal + calcularEnvio());
+                startActivity(intent);
+                finish();
+            }
+        });
+    }
+
+    private double calcularEnvio() {
+        int seleccionado = rgEnvio.getCheckedRadioButtonId();
+        if (seleccionado == R.id.rbPrioritario) {
+            return ENVIO_PRIORITARIO;
+        }
+        if (seleccionado == R.id.rbRetiro) {
+            return ENVIO_RETIRO;
+        }
+        return ENVIO_ESTANDAR;
+    }
+
+    private void actualizarTotales() {
+        double envio = calcularEnvio();
+        tvCheckoutSubtotal.setText("Subtotal: $" + subtotal);
+        tvCheckoutEnvio.setText("Envío: $" + envio);
+        tvCheckoutTotal.setText("Total a pagar: $" + (subtotal + envio));
+    }
+}
