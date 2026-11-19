@@ -56,7 +56,7 @@ public class CarritoActivity extends AppCompatActivity {
             @Override
             public void onClick(android.view.View v) {
                 if (nombres.isEmpty()) {
-                    Toast.makeText(CarritoActivity.this, "Tu carrito está vacío", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CarritoActivity.this, R.string.carrito_vacio, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -93,8 +93,8 @@ public class CarritoActivity extends AppCompatActivity {
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             Button btnQuitar = new Button(this);
-            btnQuitar.setText("Quitar");
-            btnQuitar.setTextColor(0xFFFFFFFF);
+            btnQuitar.setText(R.string.btn_quitar);
+            btnQuitar.setTextColor(ContextCompat.getColor(this, R.color.blanco));
             btnQuitar.setBackgroundTintList(ColorStateList.valueOf(
                     ContextCompat.getColor(this, R.color.rojo_burger)));
             btnQuitar.setOnClickListener(new android.view.View.OnClickListener() {
@@ -112,7 +112,7 @@ public class CarritoActivity extends AppCompatActivity {
             llCarritoLista.addView(fila);
         }
 
-        tvCarritoTotal.setText("Total: $" + calcularTotal());
+        tvCarritoTotal.setText(getString(R.string.total_formato, calcularTotal()));
     }
 
     private void devolverResultado() {

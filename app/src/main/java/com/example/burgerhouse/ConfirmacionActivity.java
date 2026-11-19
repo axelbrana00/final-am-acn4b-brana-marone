@@ -27,14 +27,14 @@ public class ConfirmacionActivity extends AppCompatActivity {
         String tiempo = getIntent().getStringExtra("tiempo");
 
         if (nombre != null && !nombre.isEmpty()) {
-            tvConfirmacionGracias.setText("Gracias por tu compra, " + nombre);
+            tvConfirmacionGracias.setText(getString(R.string.gracias_nombre_formato, nombre));
         } else {
-            tvConfirmacionGracias.setText("Gracias por tu compra");
+            tvConfirmacionGracias.setText(R.string.gracias_default);
         }
-        tvConfirmacionTotal.setText("Total: $" + total);
+        tvConfirmacionTotal.setText(getString(R.string.total_formato, total));
 
         if (tiempo != null) {
-            tvConfirmacionTiempo.setText("Tiempo estimado: " + tiempo);
+            tvConfirmacionTiempo.setText(getString(R.string.tiempo_formato, tiempo));
         }
 
         btnVolverInicio.setOnClickListener(new android.view.View.OnClickListener() {

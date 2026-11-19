@@ -39,4 +39,14 @@
     <string name="seguimiento_preparando">2. En preparación</string>
     <string name="seguimiento_camino">3. En camino</string>
     <string name="btn_volver">Volver</string>
+    <string name="btn_quitar">Quitar</string>
+    <string name="carrito_vacio">Tu carrito está vacío</string>
+    <string name="checkout_nombre_vacio">Ingresá tu nombre</string>
+    <string name="total_formato">Total: $%1$s</string>
+    <string name="subtotal_formato">Subtotal: $%1$s</string>
+    <string name="envio_formato">Envío: $%1$s</string>
+    <string name="total_pagar_formato">Total a pagar: $%1$s</string>
+    <string name="gracias_nombre_formato">Gracias por tu compra, %1$s</string>
+    <string name="gracias_default">Gracias por tu compra</string>
+    <string name="tiempo_formato">Tiempo estimado: %1$s</string>
 </resources>

@@ -8,6 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 
@@ -168,7 +169,7 @@ public class MainActivity extends AppCompatActivity {
             listaNombres.clear();
             listaPrecios.clear();
             totalPedido = 0;
-            tvTotal.setText("Total: $" + totalPedido);
+            tvTotal.setText(getString(R.string.total_formato, totalPedido));
 
             if (nombres != null && precios != null) {
                 for (int i = 0; i < nombres.size(); i++) {
@@ -182,13 +183,13 @@ public class MainActivity extends AppCompatActivity {
         TextView item = new TextView(this);
         item.setText(nombre + " - $" + precio);
         item.setPadding(0, 8, 0, 8);
-        item.setTextColor(0xFFFFFFFF);
+        item.setTextColor(ContextCompat.getColor(this, R.color.blanco));
         llCarritoItems.addView(item);
 
         listaNombres.add(nombre);
         listaPrecios.add(precio);
 
         totalPedido = totalPedido + precio;
-        tvTotal.setText("Total: $" + totalPedido);
+        tvTotal.setText(getString(R.string.total_formato, totalPedido));
     }
 }

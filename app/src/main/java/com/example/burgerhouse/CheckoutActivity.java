@@ -61,7 +61,7 @@ public class CheckoutActivity extends AppCompatActivity {
                 String nombre = etNombre.getText().toString().trim();
 
                 if (nombre.isEmpty()) {
-                    Toast.makeText(CheckoutActivity.this, "Ingresá tu nombre", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CheckoutActivity.this, R.string.checkout_nombre_vacio, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -99,8 +99,8 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private void actualizarTotales() {
         double envio = calcularEnvio();
-        tvCheckoutSubtotal.setText("Subtotal: $" + subtotal);
-        tvCheckoutEnvio.setText("Envío: $" + envio);
-        tvCheckoutTotal.setText("Total a pagar: $" + (subtotal + envio));
+        tvCheckoutSubtotal.setText(getString(R.string.subtotal_formato, subtotal));
+        tvCheckoutEnvio.setText(getString(R.string.envio_formato, envio));
+        tvCheckoutTotal.setText(getString(R.string.total_pagar_formato, subtotal + envio));
     }
 }
