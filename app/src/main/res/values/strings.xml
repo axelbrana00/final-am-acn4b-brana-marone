@@ -38,4 +38,5 @@
     <string name="seguimiento_recibido">1. Recibido</string>
     <string name="seguimiento_preparando">2. En preparación</string>
     <string name="seguimiento_camino">3. En camino</string>
+    <string name="btn_volver">Volver</string>
 </resources>

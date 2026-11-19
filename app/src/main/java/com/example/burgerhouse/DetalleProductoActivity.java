@@ -23,6 +23,7 @@ public class DetalleProductoActivity extends AppCompatActivity {
     Button btnMenosPapasGrandes, btnMasPapasGrandes, btnMenosSinSalsas, btnMasSinSalsas;
     Button btnMenosSinTomate, btnMasSinTomate, btnMenosSinLechuga, btnMasSinLechuga;
     Button btnAgregarDetalle;
+    Button btnVolverDetalle;
 
     String nombreBase;
     double precioBase;
@@ -148,6 +149,14 @@ public class DetalleProductoActivity extends AppCompatActivity {
             resultIntent.putExtra("precio", calcularPrecio());
             setResult(RESULT_OK, resultIntent);
             finish();
+        });
+        btnVolverDetalle = findViewById(R.id.btnVolverDetalle);
+
+        btnVolverDetalle.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                finish();
+            }
         });
     }
 

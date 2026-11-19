@@ -19,7 +19,7 @@ public class CheckoutActivity extends AppCompatActivity {
     EditText etNombre;
     RadioGroup rgEnvio, rgTarjeta;
     TextView tvCheckoutSubtotal, tvCheckoutEnvio, tvCheckoutTotal;
-    Button btnConfirmarPedido;
+    Button btnConfirmarPedido, btnVolverCheckout;
 
     double subtotal;
 
@@ -35,6 +35,7 @@ public class CheckoutActivity extends AppCompatActivity {
         tvCheckoutEnvio = findViewById(R.id.tvCheckoutEnvio);
         tvCheckoutTotal = findViewById(R.id.tvCheckoutTotal);
         btnConfirmarPedido = findViewById(R.id.btnConfirmarPedido);
+        btnVolverCheckout = findViewById(R.id.btnVolverCheckout);
 
         subtotal = getIntent().getDoubleExtra("total", 0);
 
@@ -44,6 +45,13 @@ public class CheckoutActivity extends AppCompatActivity {
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
                 actualizarTotales();
+            }
+        });
+
+        btnVolverCheckout.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                finish();
             }
         });
 

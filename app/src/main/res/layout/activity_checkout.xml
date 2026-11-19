@@ -147,6 +147,15 @@
                 android:orientation="horizontal">
 
                 <Button
+                    android:id="@+id/btnVolverCheckout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="@color/rojo_burger"
+                    android:text="@string/btn_volver"
+                    android:textColor="@color/blanco" />
+
+                <Button
                     android:id="@+id/btnConfirmarPedido"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

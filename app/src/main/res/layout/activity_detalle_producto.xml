@@ -349,6 +349,14 @@
                 android:layout_marginTop="@dimen/margen_grande">
 
                 <Button
+                    android:id="@+id/btnVolverDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/btn_volver"
+                    android:backgroundTint="@color/rojo_burger" />
+
+                <Button
                     android:id="@+id/btnAgregarDetalle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
