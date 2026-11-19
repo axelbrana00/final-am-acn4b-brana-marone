@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -50,11 +51,32 @@ public class CarritoActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+        btnFinalizarCompra.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                if (nombres.isEmpty()) {
+                    Toast.makeText(CarritoActivity.this, "Tu carrito está vacío", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                Intent intent = new Intent(CarritoActivity.this, CheckoutActivity.class);
+                intent.putExtra("total", calcularTotal());
+                startActivity(intent);
+            }
+        });
+    }
+
+    private double calcularTotal() {
+        double total = 0;
+        for (int i = 0; i < precios.size(); i++) {
+            total = total + precios.get(i);
+        }
+        return total;
     }
 
     private void mostrarLista() {
         llCarritoLista.removeAllViews();
-        double total = 0;
 
         for (int i = 0; i < nombres.size(); i++) {
             final int posicion = i;
@@ -88,11 +110,9 @@ public class CarritoActivity extends AppCompatActivity {
             fila.addView(item);
             fila.addView(btnQuitar);
             llCarritoLista.addView(fila);
-
-            total = total + precios.get(i);
         }
 
-        tvCarritoTotal.setText("Total: $" + total);
+        tvCarritoTotal.setText("Total: $" + calcularTotal());
     }
 
     private void devolverResultado() {
