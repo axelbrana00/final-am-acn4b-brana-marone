@@ -50,6 +50,46 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvConfirmacionTiempo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_mediano"
+            android:textSize="@dimen/texto_pedido_titulo" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_grande"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/seguimiento_recibido"
+                android:textSize="@dimen/texto_descripcion"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/seguimiento_preparando"
+                android:textSize="@dimen/texto_descripcion" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/seguimiento_camino"
+                android:textSize="@dimen/texto_descripcion" />
+
+        </LinearLayout>
+
+        <TextView
             android:id="@+id/tvConfirmacionSeguimiento"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

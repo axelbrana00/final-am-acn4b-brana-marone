@@ -32,4 +32,10 @@
     <string name="tarjeta_visa">Visa</string>
     <string name="tarjeta_mastercard">Mastercard</string>
     <string name="btn_confirmar_pedido">Confirmar pedido</string>
+    <string name="tiempo_estandar">45 a 60 minutos</string>
+    <string name="tiempo_prioritario">20 a 30 minutos</string>
+    <string name="tiempo_retiro">Listo para retirar en 15 minutos</string>
+    <string name="seguimiento_recibido">1. Recibido</string>
+    <string name="seguimiento_preparando">2. En preparación</string>
+    <string name="seguimiento_camino">3. En camino</string>
 </resources>

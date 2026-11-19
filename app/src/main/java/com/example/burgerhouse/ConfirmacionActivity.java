@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class ConfirmacionActivity extends AppCompatActivity {
 
-    TextView tvConfirmacionGracias, tvConfirmacionTotal;
+    TextView tvConfirmacionGracias, tvConfirmacionTotal, tvConfirmacionTiempo;
     Button btnVolverInicio;
 
     @Override
@@ -19,10 +19,12 @@ public class ConfirmacionActivity extends AppCompatActivity {
 
         tvConfirmacionGracias = findViewById(R.id.tvConfirmacionGracias);
         tvConfirmacionTotal = findViewById(R.id.tvConfirmacionTotal);
+        tvConfirmacionTiempo = findViewById(R.id.tvConfirmacionTiempo);
         btnVolverInicio = findViewById(R.id.btnVolverInicio);
 
         String nombre = getIntent().getStringExtra("nombre");
         double total = getIntent().getDoubleExtra("total", 0);
+        String tiempo = getIntent().getStringExtra("tiempo");
 
         if (nombre != null && !nombre.isEmpty()) {
             tvConfirmacionGracias.setText("Gracias por tu compra, " + nombre);
@@ -30,6 +32,10 @@ public class ConfirmacionActivity extends AppCompatActivity {
             tvConfirmacionGracias.setText("Gracias por tu compra");
         }
         tvConfirmacionTotal.setText("Total: $" + total);
+
+        if (tiempo != null) {
+            tvConfirmacionTiempo.setText("Tiempo estimado: " + tiempo);
+        }
 
         btnVolverInicio.setOnClickListener(new android.view.View.OnClickListener() {
             @Override

@@ -60,6 +60,7 @@ public class CheckoutActivity extends AppCompatActivity {
                 Intent intent = new Intent(CheckoutActivity.this, ConfirmacionActivity.class);
                 intent.putExtra("nombre", nombre);
                 intent.putExtra("total", subtotal + calcularEnvio());
+                intent.putExtra("tiempo", calcularTiempo());
                 startActivity(intent);
                 finish();
             }
@@ -75,6 +76,17 @@ public class CheckoutActivity extends AppCompatActivity {
             return ENVIO_RETIRO;
         }
         return ENVIO_ESTANDAR;
+    }
+
+    private String calcularTiempo() {
+        int seleccionado = rgEnvio.getCheckedRadioButtonId();
+        if (seleccionado == R.id.rbPrioritario) {
+            return getString(R.string.tiempo_prioritario);
+        }
+        if (seleccionado == R.id.rbRetiro) {
+            return getString(R.string.tiempo_retiro);
+        }
+        return getString(R.string.tiempo_estandar);
     }
 
     private void actualizarTotales() {
