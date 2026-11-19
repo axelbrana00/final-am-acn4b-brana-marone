@@ -15,4 +15,9 @@
     <dimen name="texto_pedido_titulo">18sp</dimen>
     <dimen name="texto_total">16sp</dimen>
     <dimen name="texto_descripcion">14sp</dimen>
+    <dimen name="texto_opcion">16sp</dimen>
+    <dimen name="boton_cantidad">44dp</dimen>
+    <dimen name="ancho_cantidad">40dp</dimen>
+    <dimen name="texto_total_carrito">20sp</dimen>
+    <dimen name="margen_extra">24dp</dimen>
 </resources>

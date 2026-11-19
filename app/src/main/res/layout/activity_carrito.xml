@@ -15,7 +15,7 @@
         android:background="@color/rojo_burger"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:padding="@dimen/padding_grande"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -24,9 +24,9 @@
             android:id="@+id/tvCarritoTitulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tu pedido"
+            android:text="@string/tu_pedido"
             android:textColor="@color/blanco"
-            android:textSize="22sp"
+            android:textSize="@dimen/texto_titulo"
             android:textStyle="bold" />
 
     </LinearLayout>
@@ -36,7 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:padding="@dimen/padding_grande"
         app:layout_constraintTop_toBottomOf="@id/headerCarrito"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -45,10 +45,10 @@
         android:id="@+id/tvCarritoTotal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:text="Total: $0"
-        android:textSize="20sp"
+        android:layout_marginStart="@dimen/margen_grande"
+        android:layout_marginTop="@dimen/margen_mediano"
+        android:text="@string/total_inicial"
+        android:textSize="@dimen/texto_total_carrito"
         android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/llCarritoLista"
         app:layout_constraintStart_toStartOf="parent" />
@@ -56,10 +56,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="@dimen/margen_extra"
         android:gravity="center"
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:padding="@dimen/padding_grande"
         app:layout_constraintTop_toBottomOf="@id/tvCarritoTotal"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -69,9 +69,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="@dimen/margen_mediano"
             android:backgroundTint="@color/rojo_burger"
-            android:text="Seguir comprando"
+            android:text="@string/btn_seguir_comprando"
             android:textColor="@color/blanco" />
 
         <Button
@@ -79,9 +79,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/margen_mediano"
             android:backgroundTint="@color/rojo_burger"
-            android:text="Finalizar compra"
+            android:text="@string/btn_finalizar_compra"
             android:textColor="@color/blanco" />
 
     </LinearLayout>

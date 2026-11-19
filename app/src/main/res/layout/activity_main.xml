@@ -15,7 +15,7 @@
         android:background="@color/rojo_burger"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:padding="@dimen/padding_grande"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -27,13 +27,13 @@
             android:layout_weight="1"
             android:text="@string/app_name_header"
             android:textColor="@color/negro"
-            android:textSize="22sp"
+            android:textSize="@dimen/texto_titulo"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/ivCarrito"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="@dimen/icono_carrito_size"
+            android:layout_height="@dimen/icono_carrito_size"
             android:src="@drawable/ic_cart" />
 
     </LinearLayout>
@@ -43,7 +43,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="@dimen/padding_mediano"
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -53,12 +53,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/padding_chico">
 
             <ImageView
                 android:id="@+id/ivProducto1"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="@dimen/imagen_producto_altura"
                 android:scaleType="centerCrop"
                 android:src="@drawable/producto1" />
 
@@ -66,7 +66,7 @@
                 android:id="@+id/tvNombre1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:text="@string/producto1_nombre"
                 android:textStyle="bold" />
 
@@ -75,7 +75,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="@dimen/margen_chico">
 
                 <TextView
                     android:id="@+id/tvPrecio1"
@@ -100,12 +100,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/padding_chico">
 
             <ImageView
                 android:id="@+id/ivProducto2"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="@dimen/imagen_producto_altura"
                 android:scaleType="centerCrop"
                 android:src="@drawable/producto2" />
 
@@ -113,7 +113,7 @@
                 android:id="@+id/tvNombre2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:text="@string/producto2_nombre"
                 android:textStyle="bold" />
 
@@ -122,7 +122,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="@dimen/margen_chico">
 
                 <TextView
                     android:id="@+id/tvPrecio2"
@@ -149,7 +149,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="@dimen/padding_mediano"
         app:layout_constraintTop_toBottomOf="@id/filaProductos1"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -159,12 +159,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/padding_chico">
 
             <ImageView
                 android:id="@+id/ivProducto3"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="@dimen/imagen_producto_altura"
                 android:scaleType="centerCrop"
                 android:src="@drawable/producto3" />
 
@@ -172,7 +172,7 @@
                 android:id="@+id/tvNombre3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:text="@string/producto3_nombre"
                 android:textStyle="bold" />
 
@@ -181,7 +181,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="@dimen/margen_chico">
 
                 <TextView
                     android:id="@+id/tvPrecio3"
@@ -189,6 +189,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/producto3_precio" />
+
                 <Button
                     android:id="@+id/btnAgregar3"
                     android:layout_width="wrap_content"
@@ -205,12 +206,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="@dimen/padding_chico">
 
             <ImageView
                 android:id="@+id/ivProducto4"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="@dimen/imagen_producto_altura"
                 android:scaleType="centerCrop"
                 android:src="@drawable/producto4" />
 
@@ -218,7 +219,7 @@
                 android:id="@+id/tvNombre4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:text="@string/producto4_nombre"
                 android:textStyle="bold" />
 
@@ -227,7 +228,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="@dimen/margen_chico">
 
                 <TextView
                     android:id="@+id/tvPrecio4"
@@ -235,6 +236,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/producto4_precio" />
+
                 <Button
                     android:id="@+id/btnAgregar4"
                     android:layout_width="wrap_content"
@@ -254,7 +256,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@color/rojo_burger"
-        android:padding="16dp"
+        android:padding="@dimen/padding_grande"
         app:layout_constraintTop_toBottomOf="@id/filaProductos2"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -265,7 +267,7 @@
             android:layout_height="wrap_content"
             android:text="@string/tu_pedido"
             android:textStyle="bold"
-            android:textSize="18sp"
+            android:textSize="@dimen/texto_pedido_titulo"
             android:textColor="@color/blanco" />
 
         <LinearLayout
@@ -273,16 +275,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="@dimen/margen_mediano" />
 
         <TextView
             android:id="@+id/tvTotal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/margen_mediano"
             android:text="@string/total_inicial"
             android:textStyle="bold"
-            android:textSize="16sp"
+            android:textSize="@dimen/texto_total"
             android:textColor="@color/blanco" />
 
     </LinearLayout>

@@ -49,4 +49,16 @@
     <string name="gracias_nombre_formato">Gracias por tu compra, %1$s</string>
     <string name="gracias_default">Gracias por tu compra</string>
     <string name="tiempo_formato">Tiempo estimado: %1$s</string>
+    <string name="btn_menos">-</string>
+    <string name="btn_mas">+</string>
+    <string name="cantidad_inicial">0</string>
+    <string name="personalizar_titulo">Personalizá tu pedido</string>
+    <string name="opcion_extra_carne">Extra carne (+$3000)</string>
+    <string name="opcion_extra_cheddar">Extra cheddar (+$1000)</string>
+    <string name="opcion_papas_grandes">Papas grandes (+$1500)</string>
+    <string name="opcion_sin_salsas">Sin salsas</string>
+    <string name="opcion_sin_tomate">Sin tomate</string>
+    <string name="opcion_sin_lechuga">Sin lechuga</string>
+    <string name="btn_seguir_comprando">Seguir comprando</string>
+    <string name="btn_finalizar_compra">Finalizar compra</string>
 </resources>

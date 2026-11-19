@@ -61,14 +61,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margen_grande"
-                android:text="Personalizá tu pedido"
-                android:textSize="18sp"
+                android:text="@string/personalizar_titulo"
+                android:textSize="@dimen/texto_pedido_titulo"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -76,37 +76,37 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Extra carne (+$3000)"
-                    android:textSize="16sp" />
+                    android:text="@string/opcion_extra_carne"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMenosExtraCarne"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="-"
+                    android:text="@string/btn_menos"
                     android:textColor="@color/blanco" />
 
                 <TextView
                     android:id="@+id/tvCantExtraCarne"
-                    android:layout_width="40dp"
+                    android:layout_width="@dimen/ancho_cantidad"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="0"
-                    android:textSize="16sp" />
+                    android:text="@string/cantidad_inicial"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMasExtraCarne"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="+"
+                    android:text="@string/btn_mas"
                     android:textColor="@color/blanco" />
 
             </LinearLayout>
@@ -114,7 +114,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -122,37 +122,37 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Extra cheddar (+$1000)"
-                    android:textSize="16sp" />
+                    android:text="@string/opcion_extra_cheddar"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMenosExtraCheddar"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="-"
+                    android:text="@string/btn_menos"
                     android:textColor="@color/blanco" />
 
                 <TextView
                     android:id="@+id/tvCantExtraCheddar"
-                    android:layout_width="40dp"
+                    android:layout_width="@dimen/ancho_cantidad"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="0"
-                    android:textSize="16sp" />
+                    android:text="@string/cantidad_inicial"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMasExtraCheddar"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="+"
+                    android:text="@string/btn_mas"
                     android:textColor="@color/blanco" />
 
             </LinearLayout>
@@ -160,7 +160,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -168,37 +168,37 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Papas grandes (+$1500)"
-                    android:textSize="16sp" />
+                    android:text="@string/opcion_papas_grandes"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMenosPapasGrandes"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="-"
+                    android:text="@string/btn_menos"
                     android:textColor="@color/blanco" />
 
                 <TextView
                     android:id="@+id/tvCantPapasGrandes"
-                    android:layout_width="40dp"
+                    android:layout_width="@dimen/ancho_cantidad"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="0"
-                    android:textSize="16sp" />
+                    android:text="@string/cantidad_inicial"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMasPapasGrandes"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="+"
+                    android:text="@string/btn_mas"
                     android:textColor="@color/blanco" />
 
             </LinearLayout>
@@ -206,7 +206,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -214,37 +214,37 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Sin salsas"
-                    android:textSize="16sp" />
+                    android:text="@string/opcion_sin_salsas"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMenosSinSalsas"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="-"
+                    android:text="@string/btn_menos"
                     android:textColor="@color/blanco" />
 
                 <TextView
                     android:id="@+id/tvCantSinSalsas"
-                    android:layout_width="40dp"
+                    android:layout_width="@dimen/ancho_cantidad"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="0"
-                    android:textSize="16sp" />
+                    android:text="@string/cantidad_inicial"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMasSinSalsas"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="+"
+                    android:text="@string/btn_mas"
                     android:textColor="@color/blanco" />
 
             </LinearLayout>
@@ -252,7 +252,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -260,37 +260,37 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Sin tomate"
-                    android:textSize="16sp" />
+                    android:text="@string/opcion_sin_tomate"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMenosSinTomate"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="-"
+                    android:text="@string/btn_menos"
                     android:textColor="@color/blanco" />
 
                 <TextView
                     android:id="@+id/tvCantSinTomate"
-                    android:layout_width="40dp"
+                    android:layout_width="@dimen/ancho_cantidad"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="0"
-                    android:textSize="16sp" />
+                    android:text="@string/cantidad_inicial"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMasSinTomate"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="+"
+                    android:text="@string/btn_mas"
                     android:textColor="@color/blanco" />
 
             </LinearLayout>
@@ -298,7 +298,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margen_mediano"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -306,37 +306,37 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Sin lechuga"
-                    android:textSize="16sp" />
+                    android:text="@string/opcion_sin_lechuga"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMenosSinLechuga"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="-"
+                    android:text="@string/btn_menos"
                     android:textColor="@color/blanco" />
 
                 <TextView
                     android:id="@+id/tvCantSinLechuga"
-                    android:layout_width="40dp"
+                    android:layout_width="@dimen/ancho_cantidad"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:text="0"
-                    android:textSize="16sp" />
+                    android:text="@string/cantidad_inicial"
+                    android:textSize="@dimen/texto_opcion" />
 
                 <Button
                     android:id="@+id/btnMasSinLechuga"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="@dimen/boton_cantidad"
+                    android:layout_height="@dimen/boton_cantidad"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:backgroundTint="@color/rojo_burger"
-                    android:text="+"
+                    android:text="@string/btn_mas"
                     android:textColor="@color/blanco" />
 
             </LinearLayout>
@@ -352,7 +352,7 @@
                     android:id="@+id/btnVolverDetalle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginEnd="@dimen/margen_mediano"
                     android:text="@string/btn_volver"
                     android:backgroundTint="@color/rojo_burger" />
 
