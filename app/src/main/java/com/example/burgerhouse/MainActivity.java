@@ -6,9 +6,12 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 
@@ -22,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
     TextView tvNombre1, tvNombre2, tvNombre3, tvNombre4;
     ImageView ivProducto1, ivProducto2, ivProducto3, ivProducto4;
     ImageView ivCarrito;
+    TextView tvCerrarSesion;
     LinearLayout llCarritoItems;
     TextView tvTotal;
 
@@ -55,6 +59,7 @@ public class MainActivity extends AppCompatActivity {
         ivProducto4 = findViewById(R.id.ivProducto4);
 
         ivCarrito = findViewById(R.id.ivCarrito);
+        tvCerrarSesion = findViewById(R.id.tvCerrarSesion);
 
         llCarritoItems = findViewById(R.id.llCarritoItems);
         tvTotal = findViewById(R.id.tvTotal);
@@ -147,6 +152,19 @@ public class MainActivity extends AppCompatActivity {
                 intent.putStringArrayListExtra("nombres", listaNombres);
                 intent.putExtra("precios", preciosArray);
                 startActivityForResult(intent, REQUEST_CARRITO);
+            }
+        });
+
+        tvCerrarSesion.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                FirebaseAuth.getInstance().signOut();
+                Toast.makeText(MainActivity.this, R.string.sesion_cerrada, Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                finish();
             }
         });
     }

@@ -30,6 +30,15 @@
             android:textSize="@dimen/texto_titulo"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/tvCerrarSesion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margen_grande"
+            android:text="@string/btn_cerrar_sesion"
+            android:textColor="@color/blanco"
+            android:textStyle="bold" />
+
         <ImageView
             android:id="@+id/ivCarrito"
             android:layout_width="@dimen/icono_carrito_size"

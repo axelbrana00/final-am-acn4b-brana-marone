@@ -61,4 +61,13 @@
     <string name="opcion_sin_lechuga">Sin lechuga</string>
     <string name="btn_seguir_comprando">Seguir comprando</string>
     <string name="btn_finalizar_compra">Finalizar compra</string>
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_email_hint">Correo electrónico</string>
+    <string name="login_password_hint">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="login_campos_vacios">Completá el correo y la contraseña</string>
+    <string name="login_error">Correo o contraseña incorrectos</string>
+    <string name="login_exitoso">¡Bienvenido!</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="sesion_cerrada">Sesión cerrada</string>
 </resources>
