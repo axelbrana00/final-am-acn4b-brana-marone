@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "576753430084",
+    "project_id": "burgerhouse-2affd",
+    "storage_bucket": "burgerhouse-2affd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:576753430084:android:9bbd15a130bf050a74d611",
+        "android_client_info": {
+          "package_name": "com.example.burgerhouse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXwYJLDS2_CChbFuhvubX3eWF1gGCRD9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
