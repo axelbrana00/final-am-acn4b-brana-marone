@@ -70,4 +70,13 @@
     <string name="login_exitoso">¡Bienvenido!</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
     <string name="sesion_cerrada">Sesión cerrada</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_nombre_hint">Nombre</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="registro_campos_vacios">Completá todos los campos</string>
+    <string name="registro_password_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="registro_error">No se pudo crear la cuenta</string>
+    <string name="registro_exitoso">¡Cuenta creada!</string>
+    <string name="link_crear_cuenta">¿No tenés cuenta? Registrate</string>
+    <string name="link_volver_login">¿Ya tenés cuenta? Iniciá sesión</string>
 </resources>
