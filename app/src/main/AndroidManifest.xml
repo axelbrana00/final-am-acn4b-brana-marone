@@ -45,6 +45,9 @@
             android:name=".RegistroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PedidosActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

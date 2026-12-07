@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     ImageView ivCarrito;
     TextView tvCerrarSesion;
     TextView tvSaludo;
+    TextView tvMisPedidos;
     LinearLayout llCarritoItems;
     TextView tvTotal;
 
@@ -68,6 +69,7 @@ public class MainActivity extends AppCompatActivity {
         ivCarrito = findViewById(R.id.ivCarrito);
         tvCerrarSesion = findViewById(R.id.tvCerrarSesion);
         tvSaludo = findViewById(R.id.tvSaludo);
+        tvMisPedidos = findViewById(R.id.tvMisPedidos);
 
         llCarritoItems = findViewById(R.id.llCarritoItems);
         tvTotal = findViewById(R.id.tvTotal);
@@ -160,6 +162,13 @@ public class MainActivity extends AppCompatActivity {
                 intent.putStringArrayListExtra("nombres", listaNombres);
                 intent.putExtra("precios", preciosArray);
                 startActivityForResult(intent, REQUEST_CARRITO);
+            }
+        });
+
+        tvMisPedidos.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                startActivity(new Intent(MainActivity.this, PedidosActivity.class));
             }
         });
 

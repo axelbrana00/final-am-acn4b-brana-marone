@@ -82,4 +82,9 @@
     <string name="saludo_formato">Hola, %1$s</string>
     <string name="pedido_guardado">Pedido guardado</string>
     <string name="pedido_error">No se pudo guardar el pedido</string>
+    <string name="pedidos_titulo">Mis pedidos</string>
+    <string name="link_mis_pedidos">Mis pedidos</string>
+    <string name="pedidos_vacio">Todavía no hiciste pedidos</string>
+    <string name="pedidos_error">No se pudieron cargar los pedidos</string>
+    <string name="pedido_item_formato">%1$s - %2$s\n%3$s\n%4$s</string>
 </resources>
