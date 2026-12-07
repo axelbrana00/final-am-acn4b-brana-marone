@@ -8,7 +8,18 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class CheckoutActivity extends AppCompatActivity {
 
@@ -65,14 +76,45 @@ public class CheckoutActivity extends AppCompatActivity {
                     return;
                 }
 
-                Intent intent = new Intent(CheckoutActivity.this, ConfirmacionActivity.class);
-                intent.putExtra("nombre", nombre);
-                intent.putExtra("total", subtotal + calcularEnvio());
-                intent.putExtra("tiempo", calcularTiempo());
-                startActivity(intent);
-                finish();
+                guardarPedido(nombre);
             }
         });
+    }
+
+    private void guardarPedido(final String nombre) {
+        final double total = subtotal + calcularEnvio();
+        final String tiempo = calcularTiempo();
+
+        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
+
+        Map<String, Object> pedido = new HashMap<>();
+        pedido.put("uid", usuario != null ? usuario.getUid() : "");
+        pedido.put("nombre", nombre);
+        pedido.put("total", total);
+        pedido.put("tiempo", tiempo);
+        pedido.put("fecha", System.currentTimeMillis());
+
+        btnConfirmarPedido.setEnabled(false);
+
+        FirebaseFirestore.getInstance().collection("pedidos").add(pedido)
+                .addOnCompleteListener(new OnCompleteListener<DocumentReference>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentReference> task) {
+                        if (task.isSuccessful()) {
+                            Toast.makeText(CheckoutActivity.this, R.string.pedido_guardado, Toast.LENGTH_SHORT).show();
+
+                            Intent intent = new Intent(CheckoutActivity.this, ConfirmacionActivity.class);
+                            intent.putExtra("nombre", nombre);
+                            intent.putExtra("total", total);
+                            intent.putExtra("tiempo", tiempo);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            btnConfirmarPedido.setEnabled(true);
+                            Toast.makeText(CheckoutActivity.this, R.string.pedido_error, Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
     }
 
     private double calcularEnvio() {

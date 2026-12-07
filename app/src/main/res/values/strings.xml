@@ -80,4 +80,6 @@
     <string name="link_crear_cuenta">¿No tenés cuenta? Registrate</string>
     <string name="link_volver_login">¿Ya tenés cuenta? Iniciá sesión</string>
     <string name="saludo_formato">Hola, %1$s</string>
+    <string name="pedido_guardado">Pedido guardado</string>
+    <string name="pedido_error">No se pudo guardar el pedido</string>
 </resources>
