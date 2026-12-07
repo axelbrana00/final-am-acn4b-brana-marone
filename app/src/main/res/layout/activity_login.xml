@@ -64,5 +64,15 @@
             android:text="@string/btn_ingresar"
             android:textColor="@color/blanco" />
 
+        <TextView
+            android:id="@+id/tvCrearCuenta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_grande"
+            android:gravity="center"
+            android:text="@string/link_crear_cuenta"
+            android:textColor="@color/rojo_burger"
+            android:textStyle="bold" />
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
