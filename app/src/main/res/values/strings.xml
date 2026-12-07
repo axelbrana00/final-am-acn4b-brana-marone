@@ -79,4 +79,5 @@
     <string name="registro_exitoso">¡Cuenta creada!</string>
     <string name="link_crear_cuenta">¿No tenés cuenta? Registrate</string>
     <string name="link_volver_login">¿Ya tenés cuenta? Iniciá sesión</string>
+    <string name="saludo_formato">Hola, %1$s</string>
 </resources>

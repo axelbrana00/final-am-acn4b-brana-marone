@@ -8,10 +8,16 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 
@@ -26,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     ImageView ivProducto1, ivProducto2, ivProducto3, ivProducto4;
     ImageView ivCarrito;
     TextView tvCerrarSesion;
+    TextView tvSaludo;
     LinearLayout llCarritoItems;
     TextView tvTotal;
 
@@ -60,6 +67,7 @@ public class MainActivity extends AppCompatActivity {
 
         ivCarrito = findViewById(R.id.ivCarrito);
         tvCerrarSesion = findViewById(R.id.tvCerrarSesion);
+        tvSaludo = findViewById(R.id.tvSaludo);
 
         llCarritoItems = findViewById(R.id.llCarritoItems);
         tvTotal = findViewById(R.id.tvTotal);
@@ -155,6 +163,8 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        cargarSaludo();
+
         tvCerrarSesion.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
@@ -167,6 +177,28 @@ public class MainActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    private void cargarSaludo() {
+        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
+        if (usuario == null) {
+            return;
+        }
+
+        tvSaludo.setText(getString(R.string.saludo_formato, usuario.getEmail()));
+
+        FirebaseFirestore.getInstance().collection("usuarios").document(usuario.getUid()).get()
+                .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        if (task.isSuccessful() && task.getResult().exists()) {
+                            String nombre = task.getResult().getString("nombre");
+                            if (nombre != null) {
+                                tvSaludo.setText(getString(R.string.saludo_formato, nombre));
+                            }
+                        }
+                    }
+                });
     }
 
     @Override
