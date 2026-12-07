@@ -19,6 +19,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 import java.text.NumberFormat;
@@ -42,6 +43,7 @@ public class MainActivity extends AppCompatActivity {
 
     double totalPedido = 0;
     double[] precios = {15000, 19999, 12000, 14500};
+    String[] imagenes = new String[4];
     ArrayList<String> listaNombres = new ArrayList<>();
     ArrayList<Double> listaPrecios = new ArrayList<>();
 
@@ -113,6 +115,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre1.getText().toString());
                 intent.putExtra("precio", precios[0]);
                 intent.putExtra("imagenResId", R.drawable.producto1);
+                intent.putExtra("imagenUrl", imagenes[0]);
                 intent.putExtra("descripcion", getString(R.string.producto1_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
@@ -125,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre2.getText().toString());
                 intent.putExtra("precio", precios[1]);
                 intent.putExtra("imagenResId", R.drawable.producto2);
+                intent.putExtra("imagenUrl", imagenes[1]);
                 intent.putExtra("descripcion", getString(R.string.producto2_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
@@ -137,6 +141,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre3.getText().toString());
                 intent.putExtra("precio", precios[2]);
                 intent.putExtra("imagenResId", R.drawable.producto3);
+                intent.putExtra("imagenUrl", imagenes[2]);
                 intent.putExtra("descripcion", getString(R.string.producto3_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
@@ -149,6 +154,7 @@ public class MainActivity extends AppCompatActivity {
                 intent.putExtra("nombre", tvNombre4.getText().toString());
                 intent.putExtra("precio", precios[3]);
                 intent.putExtra("imagenResId", R.drawable.producto4);
+                intent.putExtra("imagenUrl", imagenes[3]);
                 intent.putExtra("descripcion", getString(R.string.producto4_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
             }
@@ -228,6 +234,7 @@ public class MainActivity extends AppCompatActivity {
                         TextView[] nombres = {tvNombre1, tvNombre2, tvNombre3, tvNombre4};
                         TextView[] textosPrecio = {tvPrecio1, tvPrecio2, tvPrecio3, tvPrecio4};
                         NumberFormat formato = NumberFormat.getInstance(new Locale("es", "AR"));
+                        ImageView[] fotos = {ivProducto1, ivProducto2, ivProducto3, ivProducto4};
 
                         int i = 0;
                         for (DocumentSnapshot producto : task.getResult().getDocuments()) {
@@ -240,6 +247,13 @@ public class MainActivity extends AppCompatActivity {
                                 nombres[i].setText(nombre);
                                 precios[i] = precio;
                                 textosPrecio[i].setText(getString(R.string.precio_formato, formato.format(precio)));
+                                imagenes[i] = producto.getString("imagen");
+                                if (imagenes[i] != null) {
+                                    Glide.with(MainActivity.this)
+                                            .load(imagenes[i])
+                                            .placeholder(fotos[i].getDrawable())
+                                            .into(fotos[i]);
+                                }
                             }
                             i++;
                         }
