@@ -18,8 +18,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -38,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
     TextView tvTotal;
 
     double totalPedido = 0;
+    double[] precios = {15000, 19999, 12000, 14500};
     ArrayList<String> listaNombres = new ArrayList<>();
     ArrayList<Double> listaPrecios = new ArrayList<>();
 
@@ -77,28 +81,28 @@ public class MainActivity extends AppCompatActivity {
         btnAgregar1.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
-                agregarProducto(tvNombre1.getText().toString(), 15000);
+                agregarProducto(tvNombre1.getText().toString(), precios[0]);
             }
         });
 
         btnAgregar2.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
-                agregarProducto(tvNombre2.getText().toString(), 19999);
+                agregarProducto(tvNombre2.getText().toString(), precios[1]);
             }
         });
 
         btnAgregar3.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
-                agregarProducto(tvNombre3.getText().toString(), 12000);
+                agregarProducto(tvNombre3.getText().toString(), precios[2]);
             }
         });
 
         btnAgregar4.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
-                agregarProducto(tvNombre4.getText().toString(), 14500);
+                agregarProducto(tvNombre4.getText().toString(), precios[3]);
             }
         });
 
@@ -107,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(android.view.View v) {
                 Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
                 intent.putExtra("nombre", tvNombre1.getText().toString());
-                intent.putExtra("precio", 15000.0);
+                intent.putExtra("precio", precios[0]);
                 intent.putExtra("imagenResId", R.drawable.producto1);
                 intent.putExtra("descripcion", getString(R.string.producto1_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
@@ -119,7 +123,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(android.view.View v) {
                 Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
                 intent.putExtra("nombre", tvNombre2.getText().toString());
-                intent.putExtra("precio", 19999.0);
+                intent.putExtra("precio", precios[1]);
                 intent.putExtra("imagenResId", R.drawable.producto2);
                 intent.putExtra("descripcion", getString(R.string.producto2_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
@@ -131,7 +135,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(android.view.View v) {
                 Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
                 intent.putExtra("nombre", tvNombre3.getText().toString());
-                intent.putExtra("precio", 12000.0);
+                intent.putExtra("precio", precios[2]);
                 intent.putExtra("imagenResId", R.drawable.producto3);
                 intent.putExtra("descripcion", getString(R.string.producto3_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
@@ -143,7 +147,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(android.view.View v) {
                 Intent intent = new Intent(MainActivity.this, DetalleProductoActivity.class);
                 intent.putExtra("nombre", tvNombre4.getText().toString());
-                intent.putExtra("precio", 14500.0);
+                intent.putExtra("precio", precios[3]);
                 intent.putExtra("imagenResId", R.drawable.producto4);
                 intent.putExtra("descripcion", getString(R.string.producto4_descripcion));
                 startActivityForResult(intent, REQUEST_DETALLE);
@@ -173,6 +177,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         cargarSaludo();
+        cargarProductos();
 
         tvCerrarSesion.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
@@ -205,6 +210,38 @@ public class MainActivity extends AppCompatActivity {
                             if (nombre != null) {
                                 tvSaludo.setText(getString(R.string.saludo_formato, nombre));
                             }
+                        }
+                    }
+                });
+    }
+
+    private void cargarProductos() {
+        FirebaseFirestore.getInstance().collection("productos").orderBy("orden").get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (!task.isSuccessful()) {
+                            Toast.makeText(MainActivity.this, R.string.productos_error, Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        TextView[] nombres = {tvNombre1, tvNombre2, tvNombre3, tvNombre4};
+                        TextView[] textosPrecio = {tvPrecio1, tvPrecio2, tvPrecio3, tvPrecio4};
+                        NumberFormat formato = NumberFormat.getInstance(new Locale("es", "AR"));
+
+                        int i = 0;
+                        for (DocumentSnapshot producto : task.getResult().getDocuments()) {
+                            if (i >= nombres.length) {
+                                break;
+                            }
+                            String nombre = producto.getString("nombre");
+                            Double precio = producto.getDouble("precio");
+                            if (nombre != null && precio != null) {
+                                nombres[i].setText(nombre);
+                                precios[i] = precio;
+                                textosPrecio[i].setText(getString(R.string.precio_formato, formato.format(precio)));
+                            }
+                            i++;
                         }
                     }
                 });
