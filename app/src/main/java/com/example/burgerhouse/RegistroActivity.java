@@ -55,6 +55,11 @@ public class RegistroActivity extends AppCompatActivity {
                     return;
                 }
 
+                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    Toast.makeText(RegistroActivity.this, R.string.registro_email_invalido, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
                 if (password.length() < 6) {
                     Toast.makeText(RegistroActivity.this, R.string.registro_password_corta, Toast.LENGTH_SHORT).show();
                     return;

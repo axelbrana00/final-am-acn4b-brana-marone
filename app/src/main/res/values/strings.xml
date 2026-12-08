@@ -98,4 +98,5 @@
     <string name="reset_email_vacio">Escribí tu correo para recuperar la contraseña</string>
     <string name="reset_enviado">Te enviamos un correo para restablecer la contraseña</string>
     <string name="reset_error">No se pudo enviar el correo de recuperación</string>
+    <string name="registro_email_invalido">El correo no es válido</string>
 </resources>
