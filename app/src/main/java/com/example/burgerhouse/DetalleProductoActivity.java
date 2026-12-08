@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import com.bumptech.glide.Glide;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -75,6 +76,10 @@ public class DetalleProductoActivity extends AppCompatActivity {
         tvDetalleNombre.setText(nombreBase);
         tvDetalleDescripcion.setText(descripcion);
         ivDetalleProducto.setImageResource(imagenResId);
+        String imagenUrl = getIntent().getStringExtra("imagenUrl");
+        if (imagenUrl != null) {
+            Glide.with(this).load(imagenUrl).placeholder(imagenResId).into(ivDetalleProducto);
+        }
         actualizarVista();
 
         btnMasExtraCarne.setOnClickListener(v -> {
