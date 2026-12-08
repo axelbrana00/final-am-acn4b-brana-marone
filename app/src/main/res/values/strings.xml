@@ -94,4 +94,8 @@
     <string name="perfil_error">No se pudo guardar el perfil</string>
     <string name="precio_formato">$%1$s</string>
     <string name="productos_error">No se pudieron cargar los productos</string>
+    <string name="link_olvide_clave">¿Olvidaste tu contraseña?</string>
+    <string name="reset_email_vacio">Escribí tu correo para recuperar la contraseña</string>
+    <string name="reset_enviado">Te enviamos un correo para restablecer la contraseña</string>
+    <string name="reset_error">No se pudo enviar el correo de recuperación</string>
 </resources>

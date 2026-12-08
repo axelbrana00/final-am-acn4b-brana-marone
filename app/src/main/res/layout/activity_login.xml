@@ -74,5 +74,15 @@
             android:textColor="@color/rojo_burger"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/tvOlvideClave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_mediano"
+            android:gravity="center"
+            android:text="@string/link_olvide_clave"
+            android:textColor="@color/rojo_burger"
+            android:textStyle="bold" />
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

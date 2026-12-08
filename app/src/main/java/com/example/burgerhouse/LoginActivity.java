@@ -19,6 +19,7 @@ public class LoginActivity extends AppCompatActivity {
     EditText etEmail, etPassword;
     Button btnIngresar;
     TextView tvCrearCuenta;
+    TextView tvOlvideClave;
     FirebaseAuth auth;
 
     @Override
@@ -38,6 +39,7 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnIngresar = findViewById(R.id.btnIngresar);
         tvCrearCuenta = findViewById(R.id.tvCrearCuenta);
+        tvOlvideClave = findViewById(R.id.tvOlvideClave);
         btnIngresar.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
@@ -67,6 +69,30 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(android.view.View v) {
                 startActivity(new Intent(LoginActivity.this, RegistroActivity.class));
+            }
+        });
+
+        tvOlvideClave.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                String email = etEmail.getText().toString().trim();
+
+                if (email.isEmpty()) {
+                    Toast.makeText(LoginActivity.this, R.string.reset_email_vacio, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                auth.sendPasswordResetEmail(email)
+                        .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<Void>() {
+                            @Override
+                            public void onComplete(Task<Void> task) {
+                                if (task.isSuccessful()) {
+                                    Toast.makeText(LoginActivity.this, R.string.reset_enviado, Toast.LENGTH_LONG).show();
+                                } else {
+                                    Toast.makeText(LoginActivity.this, R.string.reset_error, Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        });
             }
         });
     }
