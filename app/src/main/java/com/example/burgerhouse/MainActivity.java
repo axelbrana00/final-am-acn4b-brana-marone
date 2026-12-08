@@ -165,6 +165,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        tvSaludo.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                startActivity(new Intent(MainActivity.this, PerfilActivity.class));
+            }
+        });
+
         tvMisPedidos.setOnClickListener(new android.view.View.OnClickListener() {
             @Override
             public void onClick(android.view.View v) {
@@ -250,5 +257,11 @@ public class MainActivity extends AppCompatActivity {
 
         totalPedido = totalPedido + precio;
         tvTotal.setText(getString(R.string.total_formato, totalPedido));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarSaludo();
     }
 }

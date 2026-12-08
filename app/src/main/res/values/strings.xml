@@ -87,4 +87,9 @@
     <string name="pedidos_vacio">Todavía no hiciste pedidos</string>
     <string name="pedidos_error">No se pudieron cargar los pedidos</string>
     <string name="pedido_item_formato">%1$s - %2$s\n%3$s\n%4$s</string>
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="perfil_nombre_vacio">Ingresá tu nombre</string>
+    <string name="perfil_guardado">Perfil actualizado</string>
+    <string name="perfil_error">No se pudo guardar el perfil</string>
 </resources>
